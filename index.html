@@ -160,6 +160,15 @@ footer{padding:30px 0 0;margin-top:30px;border-top:1px solid var(--rule);font-si
 }
 @page{margin:16mm 14mm 18mm;@bottom-right{content:counter(page);font-family:Georgia,serif;font-size:10pt}}
 @media print{html,body{background:#fff}.rail,.act,.copy,.checks{display:none}.step{break-inside:avoid-page}}
+
+/* help section */
+.help{border-top:3px double var(--rule);padding:36px 0 10px;margin-top:10px}
+.help h2{margin-bottom:8px}
+.help p.sub{color:var(--soft);max-width:44em}
+.help .three div{grid-template-columns:230px 1fr 190px;align-items:start}
+.help .three .btn{font-size:16px;padding:11px 16px;white-space:normal}
+.help .promise{margin-top:18px;max-width:46em}
+@media(max-width:760px){.help .three div{grid-template-columns:1fr}.help .three .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -383,6 +392,31 @@ footer{padding:30px 0 0;margin-top:30px;border-top:1px solid var(--rule);font-si
     <li><label><input type="checkbox" data-k="c8"><span>I sent this page to a neighbor</span></label></li>
   </ul>
   <div class="progress" id="prog"></div>
+</section>
+
+
+<section class="help" id="help">
+  <h2>Help your neighbors file</h2>
+  <p class="sub">You don't need to be an expert, and you don't need to join anything. Pick one of these, send a short email, and you'll hear back about the next step. Nobody is asked to do more than they choose.</p>
+  <div class="three">
+    <div>
+      <h3><small>Coordinators</small>Keep it organized</h3>
+      <p style="margin:0">Keep the list of volunteers, thank people, match helpers to jobs, and send reminders before December 31 and January 4. A few hours a week.</p>
+      <a class="btn" href="mailto:isaLondra0@gmail.com?subject=Fermi%20Round%202%3A%20I%27d%20like%20to%20help%20with%20coordination&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0AI%20live%20in%20Panhandle%20or%20Carson%20County%20%28yes%20or%20no%29%3A%0AAnything%20that%20would%20make%20this%20easier%20for%20me%3A%0A%0AThanks%21">Email to coordinate</a>
+    </div>
+    <div>
+      <h3><small>Community outreach</small>Talk to your neighbors</h3>
+      <p style="margin:0">Share this page, bring the handout to your church, workplace or group, introduce us to someone who should know, or help at the door on the night of the January 4 meeting.</p>
+      <a class="btn" href="mailto:isaLondra0@gmail.com?subject=Fermi%20Round%202%3A%20I%27d%20like%20to%20help%20with%20community%20outreach&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0AI%20live%20in%20Panhandle%20or%20Carson%20County%20%28yes%20or%20no%29%3A%0AAnything%20that%20would%20make%20this%20easier%20for%20me%3A%0A%0AThanks%21">Email to help reach people</a>
+    </div>
+    <div>
+      <h3><small>Se busca / Wanted</small>A Spanish speaker</h3>
+      <p style="margin:0">We are looking for someone who speaks Spanish and can help neighbors understand how to file. <i>Si habla español y quiere ayudar, escríbanos.</i></p>
+      <a class="btn" href="mailto:isaLondra0@gmail.com?subject=Fermi%20Round%202%3A%20I%27d%20like%20to%20help%20with%20Spanish&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0AI%20live%20in%20Panhandle%20or%20Carson%20County%20%28yes%20or%20no%29%3A%0AAnything%20that%20would%20make%20this%20easier%20for%20me%3A%0A%0AThanks%21">Email / Escríbanos</a>
+    </div>
+  </div>
+  <p class="note promise"><b>Living in Panhandle or Carson County?</b> Say so in your email. People who live closest to the site are the most trusted voices in their own town.</p>
+  <p class="note promise"><b>What happens to your email.</b> We will only write to you about these dates and how you can help. We will not sell, share or post your information, and you can ask to be removed at any time. The buttons open an email addressed to <b>isaLondra0@gmail.com</b>. You can also write to that address yourself.</p>
 </section>
 
 <footer>
