@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermi Round 2: How to Write a Comment TCEQ Has to Answer</title>
+<style>
+:root{
+  --paper:#F4F1EA; --ink:#1A1A1A; --soft:#4A4740; --faint:#8A8475;
+  --red:#C4302B; --navy:#243879; --rule:#1A1A1A; --hair:rgba(26,26,26,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  font-size:18.5px;line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 22px 60px}
+.page{max-width:1040px;margin:0 auto}
+a{color:var(--ink)}
+b{font-weight:600}
+
+.runhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);padding:18px 0 10px;border-bottom:1px solid var(--rule)}
+
+/* masthead */
+.mast{padding:34px 0 28px;border-bottom:3px double var(--rule)}
+.kicker{font-size:15px;color:var(--red);font-style:italic;margin-bottom:12px}
+h1{font-weight:400;font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-.01em;max-width:24ch}
+.dek{margin-top:18px;font-size:21px;line-height:1.55;color:var(--soft);max-width:42em}
+
+/* deadline block */
+.clock{display:grid;grid-template-columns:1fr 1fr auto;align-items:stretch;border-bottom:1px solid var(--rule)}
+.clock > div{padding:18px 20px 18px 0}
+.clock > div + div{padding-left:20px;border-left:1px solid var(--hair)}
+.clock .big{font-size:44px;line-height:1;color:var(--red);font-variant-numeric:lining-nums}
+.clock .big small{font-size:17px;color:var(--ink);margin-left:6px}
+.clock .what{font-size:15.5px;margin-top:6px;line-height:1.45}
+.clock .what span{color:var(--soft)}
+.clock .act{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-size:17px;padding:13px 22px;
+  border:2px solid var(--red);text-align:center;white-space:nowrap}
+.btn:hover{background:#A5241F;border-color:#A5241F}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* step rail */
+.rail{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;
+  overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rail a{flex:1 0 auto;text-decoration:none;padding:11px 14px 10px;font-size:14px;color:var(--soft);
+  border-right:1px solid var(--hair);white-space:nowrap}
+.rail a:last-child{border-right:none}
+.rail a b{color:var(--red);margin-right:6px;font-variant-numeric:lining-nums}
+.rail a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+
+/* steps */
+.step{display:grid;grid-template-columns:110px minmax(0,640px) minmax(0,1fr);column-gap:30px;padding:46px 0 26px;
+  border-bottom:1px solid var(--hair);scroll-margin-top:50px}
+.step .n{font-size:88px;line-height:.85;color:var(--red);font-variant-numeric:lining-nums}
+.step .n span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+.step .main{grid-column:2}
+.step .side{grid-column:3;padding-top:62px}
+.step .wide{grid-column:1 / -1;margin:18px 0 22px}
+.step .main2{grid-column:2}
+h2{font-weight:400;font-size:clamp(27px,3.4vw,35px);line-height:1.15;margin-bottom:16px}
+p{margin-bottom:15px}
+.note{font-size:15px;line-height:1.5;color:var(--soft);border-top:1px solid var(--red);padding-top:8px;margin-bottom:20px}
+.note b{color:var(--ink)}
+
+/* figure */
+figure{margin:6px 0 20px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 14px}
+.figtitle{font-size:17px;font-style:italic}
+svg.rings{display:block;width:100%;height:auto}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;font-size:13px;font-style:italic;color:var(--faint)}
+svg .rl{font-size:12px;fill:#6E695E;font-style:italic}
+svg .zone{font-size:13px;fill:#C4302B;font-style:italic}
+svg .ctr{font-size:12.5px;fill:#1A1A1A;font-style:italic;paint-order:stroke;stroke:#F4F1EA;stroke-width:5px;stroke-linejoin:round}
+svg .fm{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;fill:#1A1A1A;paint-order:stroke;stroke:#F4F1EA;stroke-width:6px;stroke-linejoin:round}
+svg .nm{font-size:16px;fill:#1A1A1A;font-variant:small-caps;letter-spacing:.05em;paint-order:stroke;stroke:#F4F1EA;stroke-width:5px;stroke-linejoin:round}
+svg .d{font-size:13.5px;fill:#1A1A1A;paint-order:stroke;stroke:#F4F1EA;stroke-width:5px;stroke-linejoin:round}
+svg .nt{font-size:12.5px;fill:#6E695E;font-style:italic;paint-order:stroke;stroke:#F4F1EA;stroke-width:5px;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.k-den{background:var(--red)} .k-acc{background:var(--navy)} .k-wd{border:1.5px solid var(--ink);background:var(--paper)}
+.k-pf{border:1.5px dashed var(--navy);background:var(--paper)}
+.k-zone{border-radius:0!important;background:repeating-linear-gradient(45deg,rgba(196,48,43,.28) 0 1px,transparent 1px 5px);border:1px solid var(--red)}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.5}
+
+.pull{font-size:23px;line-height:1.4;font-style:italic;padding:4px 0 4px 20px;border-left:3px solid var(--red);margin:8px 0 22px}
+
+/* in/out lists */
+.inout{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:4px 0 20px}
+.inout div{padding:14px 16px 8px 0}
+.inout div + div{padding-left:16px;border-left:1px solid var(--hair)}
+.inout h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin-bottom:8px}
+.inout ul{list-style:none} .inout li{font-size:16.5px;margin-bottom:7px;padding-left:18px;position:relative}
+.inout .yes li:before{content:"+";position:absolute;left:0;color:var(--navy)}
+.inout .no li:before{content:"\2013";position:absolute;left:0;color:var(--faint)}
+.inout .no li{color:var(--soft)}
+
+/* facts */
+.facts{border-top:1px solid var(--rule);margin:4px 0 18px}
+.facts div{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.facts .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);padding-top:4px}
+.facts .lbl.c{color:var(--navy)}
+
+/* the formula */
+.three{margin:6px 0 22px;border-top:3px double var(--rule)}
+.three div{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.three h3{font-weight:400;font-size:22px;line-height:1.2}
+.three h3 small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.three q{font-style:italic;quotes:"\201C" "\201D"}
+.three .why{display:block;font-size:15px;color:var(--soft);margin-top:6px}
+
+/* filing card */
+.file{border:2px solid var(--ink);padding:20px 22px;margin:6px 0 20px;background:#FAF8F3}
+.file h3{font-weight:400;font-size:22px;margin-bottom:10px}
+.file ol{margin:0 0 14px 20px} .file li{margin-bottom:8px}
+.permits{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 14px;font-variant-numeric:lining-nums}
+.permits code{font-family:inherit;font-size:20px;letter-spacing:.03em;border-bottom:2px solid var(--red)}
+.copy{font:inherit;font-size:14px;background:none;border:1px solid var(--ink);padding:4px 10px;cursor:pointer}
+.mail{font-size:15.5px;color:var(--soft);line-height:1.5}
+
+/* timeline */
+.tl{list-style:none;border-left:2px solid var(--ink);margin:6px 0 20px 8px}
+.tl li{position:relative;padding:0 0 18px 24px}
+.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl li.hot:before{background:var(--red);border-color:var(--red)}
+.tl .when{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+
+/* checklist */
+.checks{border-top:3px double var(--rule);padding:36px 0 10px}
+.checks h2{margin-bottom:8px}
+.checks p.sub{color:var(--soft);max-width:44em}
+.checks ul{list-style:none;columns:2;column-gap:40px;margin-top:10px}
+.checks li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--hair)}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:17px}
+.checks input{width:20px;height:20px;margin-top:4px;accent-color:var(--red);flex:none}
+.checks input:checked + span{color:var(--faint);text-decoration:line-through}
+.progress{font-size:15px;color:var(--red);margin-top:12px;font-style:italic}
+
+footer{padding:30px 0 0;margin-top:30px;border-top:1px solid var(--rule);font-size:13px;color:var(--faint);line-height:1.55;max-width:62em}
+
+@media (max-width:860px){
+  body{font-size:17.5px;padding:0 16px 40px}
+  .step{grid-template-columns:minmax(0,1fr);padding-top:34px}
+  .step > *{min-width:0}
+  .step .n{font-size:64px;margin-bottom:10px}
+  .step .n span{display:inline-block;margin:0 0 0 10px;vertical-align:middle}
+  .step .main,.step .side,.step .main2{grid-column:1;padding-top:0}
+  .clock{grid-template-columns:1fr 1fr}
+  .clock .act{grid-column:1 / -1;flex-direction:row;padding-left:0!important;border-left:none!important;border-top:1px solid var(--hair)}
+  .clock .act .btn{flex:1;white-space:normal}
+  .clock .big{font-size:36px}
+  .inout{grid-template-columns:1fr}
+  .inout div + div{padding-left:0;border-left:none;border-top:1px solid var(--hair)}
+  .three div,.facts div{grid-template-columns:1fr;gap:4px}
+  .checks ul{columns:1}
+  svg.rings{width:760px;max-width:none}
+  .swipe{display:block;margin-top:4px}
+  .dek{font-size:19px}
+}
+@page{margin:16mm 14mm 18mm;@bottom-right{content:counter(page);font-family:Georgia,serif;font-size:10pt}}
+@media print{html,body{background:#fff}.rail,.act,.copy,.checks{display:none}.step{break-inside:avoid-page}}
+
+/* help section */
+.help{border-top:3px double var(--rule);padding:36px 0 10px;margin-top:10px}
+.help h2{margin-bottom:8px}
+.help p.sub{color:var(--soft);max-width:44em}
+.help .three div{grid-template-columns:230px 1fr 190px;align-items:start}
+.help .three .btn{font-size:16px;padding:11px 16px;white-space:normal}
+.help .promise{margin-top:18px;max-width:46em}
+@media(max-width:760px){.help .three div{grid-template-columns:1fr}.help .three .btn{width:100%}}
+
+.win{border-top:3px double var(--rule);border-bottom:3px double var(--rule);padding:22px 0;margin:6px 0 26px}
+.win .lbl{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.win .goal{font-size:clamp(22px,2.8vw,29px);line-height:1.35;font-weight:700;margin-bottom:10px}
+.win .tie{font-size:18px;color:var(--soft);margin:0}
+.wk{font-size:15px;margin-top:6px}.wk a{color:var(--navy);font-weight:700}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="runhead"><span>Free public information</span><span>Fermi Round 2 · Updated December 7, 2026</span></div>
+
+<header class="mast">
+  <div class="kicker">Fermi Round 2 air permits · 183462, PSDTX1704, GHGPSDTX271</div>
+  <h1>In Round 1, how close you lived mattered less than how well you explained it.</h1>
+  <p class="dek">Round 2 is open for public comment right now, and anyone can file, no matter where they live. This page gives you the outline of the six steps taught in the workshop. Steps three and four are worked through together, live, in the room.</p>
+</header>
+
+<div class="clock">
+  <div>
+    <div class="big" id="cd1">Dec 31</div>
+    <div class="what"><b>File your written comment by December 31.</b> <span>That's the file-by date I recommend. TCEQ's rules keep the comment period open through the close of the January 4 meeting.</span></div>
+  </div>
+  <div>
+    <div class="big" id="cd2">Jan 4</div>
+    <div class="what"><b>Public meeting, Monday, January 4, 7:00 PM,</b> <span>Panhandle High School Auditorium, 106 W 11th St, Panhandle.</span></div>
+  </div>
+  <div class="act">
+    <a class="btn" href="https://www14.tceq.texas.gov/epic/eComment/" target="_blank" rel="noopener">File a comment with TCEQ</a>
+    <a class="btn ghost" href="#s5">How to file it right</a>
+  </div>
+</div>
+
+<div class="win"><div class="lbl">What winning looks like</div><p class="goal">Our goal is a record so strong and so varied that TCEQ has to answer real air concerns in writing, and that any hearing request cannot be dismissed for lack of standing.</p><p class="tie">Filing builds the record. Speaking puts it in the transcript. Teaching three widens it. We can make sure the public was heard and every real air concern is on the record by continuing to update the community, getting comments on the record, showing up on January 4, and playing by the rulebook.</p></div>
+
+<nav class="rail" aria-label="Six steps">
+  <a href="#s1"><b>1</b>Round 1, inside</a>
+  <a href="#s2"><b>2</b>What belongs</a>
+  <a href="#s3"><b>3</b>Find the facts</a>
+  <a href="#s4"><b>4</b>Your own words</a>
+  <a href="#s5"><b>5</b>File it right</a>
+  <a href="#s6"><b>6</b>What happens next</a>
+</nav>
+
+<section class="step" id="s1">
+  <div class="n">1<span>Step one</span></div>
+  <div class="main">
+    <h2>See Round 1 from the inside</h2>
+    <p>Round 1 turned on standing, not on the merits. TCEQ's own Office of Public Interest Counsel read the same record and recommended a hearing on four of the issues PT4T raised, so the concerns themselves were taken seriously. What decided each person's request was whether they explained, in plain terms, how this plant would affect their own life.</p>
+  </div>
+  <div class="side">
+    <div class="note"><b>The closest member never got a ruling.</b> PT4T's nearest member, at about half a mile, had his request withdrawn before TCEQ decided anything, so the strongest location in Round 1 never got weighed.</div>
+    <div class="note"><b>Work counts too, if you're specific.</b> A member who works full time at a large facility next to the plant was found sufficient by TCEQ's public interest counsel because of the hours he spends there, even though TCEQ staff looked only at his home, about 20 miles away. If you work near the site, say how many hours a week you are there and what you are breathing.</div>
+  </div>
+    <figure class="wide">
+      <div class="figtitle">Everyone PT4T named in Round 1, shown by distance only (directions are not drawn)</div>
+      <div class="figscroll"><svg class="rings" viewBox="0 0 900 640" role="img" aria-label="A figure with the Fermi site at the center and distance rings around it. Dots show distance only, not direction. The closest member, at 0.55 miles, was withdrawn. The Peace Farm is a ring at 1.7 miles and was found sufficient. A member at 3.22 miles was denied, and so was a member at 8.77 miles. A member who lives 20.49 miles away was denied by TCEQ staff, although public counsel found his full-time work next to the plant sufficient.">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#C4302B" stroke-width="1" stroke-opacity=".22"/></pattern></defs>
+<circle cx="380" cy="320" r="144.0" fill="url(#hatch)"/>
+<circle cx="380" cy="320" r="72.0" fill="none" stroke="#1A1A1A" stroke-opacity=".38" stroke-width="0.8"/>
+<text x="325.1" y="266.1" class="rl" text-anchor="end">1 mi</text>
+<circle cx="380" cy="320" r="114.1" fill="none" stroke="#1A1A1A" stroke-opacity=".38" stroke-width="0.8" stroke-dasharray="2 4"/>
+<text x="295.3" y="236.3" class="rl" text-anchor="end">2 mi</text>
+<circle cx="380" cy="320" r="167.2" fill="none" stroke="#1A1A1A" stroke-opacity=".38" stroke-width="0.8"/>
+<text x="257.8" y="198.8" class="rl" text-anchor="end">4 mi</text>
+<circle cx="380" cy="320" r="228.2" fill="none" stroke="#1A1A1A" stroke-opacity=".38" stroke-width="0.8" stroke-dasharray="2 4"/>
+<text x="214.6" y="155.6" class="rl" text-anchor="end">8 mi</text>
+<circle cx="380" cy="320" r="294.3" fill="none" stroke="#1A1A1A" stroke-opacity=".38" stroke-width="0.8"/>
+<text x="167.9" y="108.9" class="rl" text-anchor="end">16 mi</text>
+<circle cx="380" cy="320" r="144.0" fill="none" stroke="#C4302B" stroke-width="1.3"/>
+<text x="240.5" y="266.1" class="zone" text-anchor="end">3 mi</text>
+<circle cx="380" cy="320" r="103.2" fill="none" stroke="#243879" stroke-width="1.8" stroke-dasharray="7 4"/>
+<line x1="380" y1="216.8" x2="380" y2="176.8" stroke="#243879" stroke-width="1"/>
+<text x="380" y="138.82692267612035" class="nm" text-anchor="middle">The Peace Farm</text>
+<text x="380" y="153.82692267612035" class="d" text-anchor="middle">1.7 mi · found sufficient</text>
+<text x="380" y="168.82692267612035" class="nt" text-anchor="middle">somewhere on this ring, direction not drawn</text>
+<rect x="373" y="313" width="14" height="14" fill="#1A1A1A"/>
+<text x="394" y="337" class="fm">Fermi</text>
+<text x="394" y="353" class="ctr">distances run to the closest emission point</text>
+<circle cx="372.1" cy="364.8" r="6.5" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.5"/>
+<line x1="367.1" y1="369.8" x2="377.1" y2="359.8" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="358.1" y="360.8" class="nm" text-anchor="end">Closest PT4T member</text>
+<text x="358.1" y="375.8" class="d" text-anchor="end">0.55 mi · withdrawn</text>
+<text x="358.1" y="389.8" class="nt" text-anchor="end">pulled before any ruling</text>
+<circle cx="454.8" cy="449.6" r="6.5" fill="#C4302B"/>
+<text x="468.8" y="445.6" class="nm" text-anchor="start">PT4T member</text>
+<text x="468.8" y="460.6" class="d" text-anchor="start">3.22 mi · denied</text>
+<text x="468.8" y="474.6" class="nt" text-anchor="start">exact distance, no personal impact</text>
+<circle cx="532.1" cy="138.7" r="6.5" fill="#C4302B"/>
+<text x="546.1" y="134.7" class="nm" text-anchor="start">PT4T member</text>
+<text x="546.1" y="149.7" class="d" text-anchor="start">8.77 mi · denied</text>
+<text x="546.1" y="163.7" class="nt" text-anchor="start">same reason</text>
+<circle cx="104.1" cy="479.3" r="6.5" fill="#C4302B"/>
+<text x="25.6" y="433.3" class="nm" text-anchor="start">PT4T member</text>
+<text x="25.6" y="448.3" class="d" text-anchor="start">20.49 mi from home · denied</text>
+<text x="25.6" y="462.3" class="nt" text-anchor="start">work next to the plant: found sufficient by public counsel</text>
+</svg></div>
+      <div class="swipe">Swipe sideways to see the whole picture.</div>
+      <div class="key">
+        <span><i class="k-den"></i>Request denied</span>
+        <span><i class="k-acc"></i>Found sufficient by TCEQ's public interest counsel</span>
+        <span><i class="k-wd"></i>Withdrawn before any ruling</span>
+        <span><i class="k-zone"></i>Inside 3 miles, the line TCEQ staff pointed to in Round 1 (not a legal limit)</span>
+        <span><i class="k-pf"></i>The Peace Farm, shown as a ring because no direction is on record</span>
+      </div>
+      <figcaption>Distances are measured by TCEQ staff and come from Appendix A of the Executive Director's Response to Hearing Requests, January 30, 2026, and from the Office of Public Interest Counsel's response, February 2, 2026. Directions are not shown, and the dots are spread around the rings only so the labels do not overlap. The Peace Farm has no coordinates in the record, so it is shown only as a ring at the distance its request gave. The 3-mile ring marks the distance the Executive Director's staff pointed to in Round 1. It is not a legal limit, and TCEQ's public interest counsel noted that there are no specific distance limitations on who may be considered an affected person. The rings get wider apart as they go out so the close-in area stays readable, which means they aren't drawn to scale.</figcaption>
+    </figure>
+  <div class="main main2">
+    <p>Look at the member at 3.22 miles. TCEQ staff had his exact distance on the map, and his request was still denied because it never said how he would be affected any differently than the general public. The Peace Farm, about a mile and a half farther in, described who uses that land and how the emissions would affect that use, and the public interest counsel found that sufficient.</p>
+    <div class="pull">Your address gets you in the door. What you say about how you use that place, and how this plant affects it, is what TCEQ weighs.</div>
+  </div>
+</section>
+
+<section class="step" id="s2">
+  <div class="n">2<span>Step two</span></div>
+  <div class="main">
+    <h2>Know what belongs in your comment</h2>
+    <p>TCEQ has to consider issues that fall within the air permit, and it can set everything else aside. A comment that sticks to the air keeps TCEQ from having an easy reason to skip past it.</p>
+    <div class="inout">
+      <div class="yes"><h3 style="color:var(--navy)">Belongs in an air permit comment</h3>
+        <ul><li>What comes out of the stacks, and how much</li><li>Health effects on you and your family</li><li>Whether the modeling reflects the air where you live</li><li>Pollution controls and how they're monitored</li><li>Your land, livestock, crops, or well near the site</li></ul></div>
+      <div class="no"><h3 style="color:var(--faint)">TCEQ will set these aside here</h3>
+        <ul><li>Property values</li><li>Noise</li><li>Traffic</li><li>Zoning and land use</li></ul></div>
+    </div>
+    <p>One or two focused points will serve you better than ten loose ones. Pick the issue that matters most to you and stay with it.</p>
+  </div>
+  <div class="side">
+    <div class="note"><b>State it, don't ask it.</b> "The modeling used a monitor in Lubbock" gives TCEQ something to answer. "Did they use the right monitor?" gives them room to shrug.</div>
+  </div>
+</section>
+
+<section class="step" id="s3">
+  <div class="n">3<span>Step three</span></div>
+  <div class="main">
+    <h2>Find the facts in the permit</h2>
+    <p>Round 2 is the second half of one big complex, and the strongest comments are built on a few specific facts from TCEQ's own documents that connect to where you live. Finding them, reading them and knowing which round each one belongs to is taught step by step at the workshop, with the permit in front of you.</p>
+    <p class="wk">Want to learn this part with us? <a href="#help" data-q="subject=Fermi%20Round%202%3A%20Please%20tell%20me%20about%20the%20next%20workshop&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0A%0AThanks%21">Email to ask about the next workshop</a>.</p>
+  </div>
+  <div class="side">
+    <div class="note"><b>Worked through together.</b> This step is easier with someone beside you, so we do it live in the workshop.</div>
+  </div>
+</section>
+
+<section class="step" id="s4">
+  <div class="n">4<span>Step four</span></div>
+  <div class="main">
+    <h2>Write it in your own words</h2>
+    <p>This is the step that separated the requests that worked in Round 1 from the ones that didn't. How to structure a comment, and how to say it so it counts, is taught and practiced at the workshop, where you work on your own comment with us.</p>
+    <p>Whatever you write, use your own voice. TCEQ can answer a stack of identical comments with a single paragraph, and your own plain words carry more weight than polished words that belong to somebody else.</p>
+    <p class="wk">Want to write yours with us? <a href="#help" data-q="subject=Fermi%20Round%202%3A%20Please%20tell%20me%20about%20the%20next%20workshop&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0A%0AThanks%21">Email to ask about the next workshop</a>.</p>
+  </div>
+  <div class="side">
+    <div class="note"><b>Say only what you can stand behind.</b> Use your own facts about your own place. If you can't back up a claim, leave it out. One true, specific sentence does more than three dramatic ones.</div>
+  </div>
+</section>
+
+<section class="step" id="s5">
+  <div class="n">5<span>Step five</span></div>
+  <div class="main">
+    <h2>File it right, and on time</h2>
+    <div class="file">
+      <h3>Filing online takes about ten minutes</h3>
+      <ol>
+        <li>Go to <a href="https://www14.tceq.texas.gov/epic/eComment/" target="_blank" rel="noopener">www14.tceq.texas.gov/epic/eComment</a>.</li>
+        <li>Reference all three permit numbers.</li>
+        <li>Include your mailing address and ask to be added to the mailing list, so TCEQ mails you its written response.</li>
+        <li>Save the confirmation page or a screenshot before you close the window.</li>
+      </ol>
+      <div class="permits"><code id="pn">183462 · PSDTX1704 · GHGPSDTX271</code><button class="copy" type="button" id="cp">Copy</button></div>
+      <div class="mail"><b>By mail instead:</b> TCEQ Office of the Chief Clerk, MC-105, P.O. Box 13087, Austin, TX 78711-3087. Keep a copy of what you send.</div>
+    </div>
+    <p>Get it in by December 31. You can also speak during the formal comment part of the January 4 meeting, but there's no reason to wait for it, and a written comment already on file is one less thing to worry about that night.</p>
+  </div>
+  <div class="side">
+    <div class="note"><b>TCEQ is a very reliable pen pal.</b> Give them a mailing address and they will write you back. That written response matters in step six.</div>
+  </div>
+</section>
+
+<section class="step" id="s6">
+  <div class="n">6<span>Step six</span></div>
+  <div class="main">
+    <h2>Know what happens next</h2>
+    <ol class="tl">
+      <li class="hot"><span class="when">By December 31</span>Your written comment is on file with TCEQ.</li>
+      <li class="hot"><span class="when">January 4, 7:00 PM</span>Public meeting in Panhandle. The informal discussion at the start is off the record. Only what's said during the formal comment period, along with written comments, goes into the record.</li>
+      <li><span class="when">After the comment period</span>TCEQ mails its Response to Comments to everyone who commented and gave a mailing address.</li>
+      <li class="hot"><span class="when">If you want a hearing: now</span>TCEQ's notices disagree on the hearing request deadline. The March 31 notice says up to 30 days after the Response to Comments. The July 10 notice says within 30 days of that notice. The December 1 notice does not say. Do not wait. Put the request inside your written comment and file it by December 31. No hearing is available on the greenhouse gas permit, GHGPSDTX271.</li>
+    </ol>
+    <p><b>A comment and a hearing request are different things.</b> A regular comment gets a written answer from TCEQ. Facts about how you personally would be affected support a hearing request, but they are not the request. To ask for a hearing, say so in writing. Your request must include:</p>
+    <ol class="tl">
+      <li>Your name, mailing address and daytime phone.</li>
+      <li>The applicant's name (Fermi Equipment Holdco LLC) and the permit numbers.</li>
+      <li>The words "I request a contested case hearing."</li>
+      <li>How you would be affected in a way not common to the general public, in specific terms.</li>
+      <li>The location of your property and its distance from the facility.</li>
+      <li>How you use that property.</li>
+      <li>A list of the disputed issues of fact you raised in your comment.</li>
+    </ol>
+    <p>A hearing can only be granted on issues raised in a timely comment that was not withdrawn. If something matters to you, put it in your comment now, because it can't be added later. Copy this to the end of your comment, fill in the brackets, and keep only the parts that are true for you:</p>
+    <p style="border:1px solid var(--red);padding:10px 12px;font-size:15px;line-height:1.5">I request a contested case hearing on permits 183462 and PSDTX1704. My name, mailing address and daytime phone are above. I live at [address], [distance] from the facility, and I use the property for [how you use it]. The disputed issues of fact I raised in this comment are: [list them]. I am affected in a way not common to the general public because [your specific impact].</p>
+  </div>
+  <div class="side">
+    <div class="note"><b>Confirm the hearing deadline.</b> Call the TCEQ Chief Clerk at 512-239-3300 to confirm which deadline applies. Also watch your mail for the Response to Comments, and come back here, because this page will be updated as TCEQ moves.</div>
+  </div>
+</section>
+
+<section class="checks">
+  <h2>Your Round 2 checklist</h2>
+  <p class="sub">Check things off as you go. Your checkmarks stay on this device, so they'll still be here when you come back.</p>
+  <ul>
+    <li><label><input type="checkbox" data-k="c1"><span>I picked one or two air issues that matter to me</span></label></li>
+    <li><label><input type="checkbox" data-k="c2"><span>I wrote my comment in my own words, with a physical address</span></label></li>
+    <li><label><input type="checkbox" data-k="c5"><span>I filed with all three permit numbers by December 31</span></label></li>
+    <li><label><input type="checkbox" data-k="c6"><span>I saved my confirmation</span></label></li>
+    <li><label><input type="checkbox" data-k="c7"><span>January 4 at 7:00 PM is on my calendar</span></label></li>
+    <li><label><input type="checkbox" data-k="c8"><span>I sent this page to a neighbor</span></label></li>
+  </ul>
+  <div class="progress" id="prog"></div>
+</section>
+
+
+<section class="help" id="help">
+  <h2>Help your neighbors file</h2>
+  <p class="sub">You don't need to be an expert, and you don't need to join anything. Pick one of these, send a short email, and you'll hear back about the next step. Nobody is asked to do more than they choose.</p>
+  <div class="three">
+    <div>
+      <h3><small>Coordinators</small>Keep it organized</h3>
+      <p style="margin:0">Keep the list of volunteers, thank people, match helpers to jobs, and send reminders before December 31 and January 4. A few hours a week.</p>
+      <a class="btn" href="#help" data-q="subject=Fermi%20Round%202%3A%20I%27d%20like%20to%20help%20with%20coordination&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0AI%20live%20in%20Panhandle%20or%20Carson%20County%20%28yes%20or%20no%29%3A%0AAnything%20that%20would%20make%20this%20easier%20for%20me%3A%0A%0AThanks%21">Email to coordinate</a>
+    </div>
+    <div>
+      <h3><small>Community outreach</small>Talk to your neighbors</h3>
+      <p style="margin:0">Share this page, bring the handout to your church, workplace or group, introduce us to someone who should know, or help at the door on the night of the January 4 meeting.</p>
+      <a class="btn" href="#help" data-q="subject=Fermi%20Round%202%3A%20I%27d%20like%20to%20help%20with%20community%20outreach&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0AI%20live%20in%20Panhandle%20or%20Carson%20County%20%28yes%20or%20no%29%3A%0AAnything%20that%20would%20make%20this%20easier%20for%20me%3A%0A%0AThanks%21">Email to help reach people</a>
+    </div>
+    <div>
+      <h3><small>Se busca / Wanted</small>A Spanish speaker</h3>
+      <p style="margin:0">We are looking for someone who speaks Spanish and can help neighbors understand how to file. <i>Si habla español y quiere ayudar, escríbanos.</i></p>
+      <a class="btn" href="#help" data-q="subject=Fermi%20Round%202%3A%20I%27d%20like%20to%20help%20with%20Spanish&body=Hi%2C%0A%0AMy%20first%20name%3A%0AMy%20town%3A%0ABest%20way%20to%20reach%20me%20%28email%20or%20phone%29%3A%0AI%20live%20in%20Panhandle%20or%20Carson%20County%20%28yes%20or%20no%29%3A%0AAnything%20that%20would%20make%20this%20easier%20for%20me%3A%0A%0AThanks%21">Email / Escríbanos</a>
+    </div>
+  </div>
+  <p class="note promise"><b>Living in Panhandle or Carson County?</b> Say so in your email. People who live closest to the site are the most trusted voices in their own town.</p>
+  <p class="note promise"><b>What happens to your email.</b> We will only write to you about these dates and how you can help. We will not sell, share or post your information, and you can ask to be removed at any time. The buttons open an email for you to send. If a button does nothing on your device, you can also write to <b>isaLondra0 (at) gmail (dot) com</b> yourself.</p>
+</section>
+
+<footer>
+  Sources: TCEQ Executive Director's Response to Hearing Requests and Appendix A distance map (Jan 30, 2026) and Office of Public Interest Counsel's Response (Feb 2, 2026), TCEQ Docket No. 2025-1898-AIR; TCEQ Round 2 Preliminary Determination Summary and draft permit; TCEQ notice of public meeting for permits 183462, PSDTX1704 and GHGPSDTX271, mailed December 1, 2026. No group membership is required to comment or request a hearing. This page is general information, not legal advice.
+  <br>Written by Londra Longines, 2026. Please ask before copying or reposting.
+</footer>
+
+</div>
+<script>
+(function(){
+  // build the email link only when a button is pressed, so the address is not sitting in the page for scrapers
+  document.querySelectorAll('a[data-q]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var u='isa'+'Londra'+'0',d='gma'+'il'+'.com';
+      window.location.href='mai'+'lto:'+u+'@'+d+'?'+a.getAttribute('data-q');
+    });
+  });
+
+  // live countdowns, counted in calendar days on Central time, refreshed on a timer and on return to the tab
+  function centralToday(){
+    try{
+      var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
+      return Date.UTC(+p[0],+p[1]-1,+p[2]);
+    }catch(e){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+  }
+  function daysTo(y,m,d){return Math.round((Date.UTC(y,m-1,d)-centralToday())/86400000);}
+  function paint(id,y,m,d,label,todayText){
+    var el=document.getElementById(id);if(!el)return;
+    var n=daysTo(y,m,d),html;
+    if(n>1){html=n+'<small>days left</small>';}
+    else if(n===1){html='1<small>day left</small>';}
+    else if(n===0){html=todayText;}
+    else{html=label+'<small>passed</small>';}
+    if(el.innerHTML!==html){el.innerHTML=html;}
+  }
+  function tick(){
+    paint('cd1',2026,12,31,'Dec 31','Due today');
+    paint('cd2',2027,1,4,'Jan 4','Today');
+  }
+  tick();
+  setInterval(tick,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){tick();}});
+  window.addEventListener('focus',tick);
+  window.addEventListener('pageshow',tick);
+
+  // on phones, open the figure centered on the site
+  var fs=document.querySelector('.figscroll');
+  if(fs&&fs.scrollWidth>fs.clientWidth){fs.scrollLeft=Math.round((fs.scrollWidth-fs.clientWidth)*0.3);}
+
+  // copy permit numbers
+  var b=document.getElementById('cp');
+  if(b){b.addEventListener('click',function(){var t='183462, PSDTX1704, GHGPSDTX271';
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';},function(){b.textContent='Select and copy';});}
+    catch(e){b.textContent='Select and copy';}});}
+
+  // checklist saved on this device
+  var boxes=document.querySelectorAll('.checks input'),prog=document.getElementById('prog');
+  function store(){try{return window.localStorage;}catch(e){return null;}}
+  var s=store();
+  function update(){var n=0;boxes.forEach(function(x){if(x.checked)n++;});
+    prog.textContent=n===boxes.length?'All done. Thank you for showing up for the Panhandle.':(n?n+' of '+boxes.length+' done.':'');}
+  boxes.forEach(function(x){
+    try{if(s&&s.getItem('pt4t-r2-'+x.dataset.k)==='1')x.checked=true;}catch(e){}
+    x.addEventListener('change',function(){try{if(s)s.setItem('pt4t-r2-'+x.dataset.k,x.checked?'1':'0');}catch(e){} update();});
+  });
+  update();
+
+  // highlight current step in the rail
+  var links=document.querySelectorAll('.rail a'),steps=document.querySelectorAll('.step');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});}});},
+      {rootMargin:'-40% 0px -55% 0px'});
+    steps.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
